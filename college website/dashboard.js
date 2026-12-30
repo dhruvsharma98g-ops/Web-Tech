@@ -1,9 +1,16 @@
 
-const student = JSON.parse(sessionStorage.getItem("loggedInStudent"));
+document.addEventListener("DOMContentLoaded", function () {
 
-if (student === null) {
-    window.location.href = "studentlogin.html";
-} else {
+    // Get logged-in student
+    const student = JSON.parse(
+        sessionStorage.getItem("loggedInStudent")
+    );
+
+    // If student is not logged in, redirect to login page
+    if (!student) {
+        window.location.href = "studentlogin.html";
+        return;
+    }
 
     // Student details
     const details = {
@@ -20,7 +27,7 @@ if (student === null) {
         email: student.email || "Not provided"
     };
 
-    // Update only those elements that exist on the page
+    // Display student details
     for (const id in details) {
         const element = document.getElementById(id);
 
@@ -33,7 +40,7 @@ if (student === null) {
     const logoutLink = document.getElementById("logoutLink");
 
     if (logoutLink) {
-        logoutLink.addEventListener("click", function(event) {
+        logoutLink.addEventListener("click", function (event) {
             event.preventDefault();
 
             if (confirm("Are you sure you want to logout?")) {
@@ -42,4 +49,5 @@ if (student === null) {
             }
         });
     }
-}
+
+});

@@ -38,9 +38,9 @@ $student = $_SESSION["student"];
     <aside class="sidebar">
         <a href="dashboard.php">Dashboard</a>
         <a href="profile.php">Profile</a>
-        <a href="courses.html">Courses</a>
-        <a href="results.html">Results</a>
-        <a href="notice.html">Notices</a>
+       <a href="courses.php">Courses</a>
+<a href="results.php">Results</a>
+<a href="notice.php">Notices</a>
         <a href="logout.php">Logout</a>
     </aside>
 

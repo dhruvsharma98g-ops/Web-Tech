@@ -35,7 +35,7 @@ body {
     margin: 5px 0;
 }
 
-/* NAVIGATION BAR */
+/* HORIZONTAL NAVIGATION BAR */
 .navbar {
     background-color: #b71c1c;
     padding: 14px;
@@ -55,15 +55,76 @@ body {
     text-decoration: underline;
 }
 
-/* HOME PAGE */
-.hero-section {
-    text-align: center;
-    padding: 65px 20px;
-    background-color: #e3eaf5;
+/* HOME PAGE LAYOUT */
+.site-layout {
+    display: block;
+    width: 100%;
 }
 
-.hero-section h2 {
-    font-size: 32px;
+.site-content {
+    width: 100%;
+}
+
+/* STUDENT LOGIN RIGHT */
+.site-layout .navbar .student-login {
+    margin-left: auto;
+}
+
+/* HERO SECTION */
+.hero-section {
+    position: relative;
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    padding: 45px 40px;
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0.55)
+        ),
+        url("gcetphoto.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    color: white;
+    max-width: 550px;
+    text-align: left;
+}
+
+.hero-content h2 {
+    font-size: 42px;
+    margin: 0 0 10px;
+    line-height: 1.2;
+}
+
+.hero-content h3 {
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+.hero-content p {
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background-color: #b71c1c;
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.hero-btn:hover {
+    background-color: #8e1414;
 }
 
 .about-summary {
@@ -269,12 +330,18 @@ body {
 
 /* DASHBOARD LAYOUT */
 .dashboard-container {
-    display: flex;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch;
+    width: 100%;
     min-height: 600px;
 }
 
 .sidebar {
+    display: flex;
+    flex-direction: column;
     width: 210px;
+    min-width: 210px;
     flex-shrink: 0;
     background-color: white;
     min-height: 600px;
@@ -403,7 +470,6 @@ body {
 
 /* RESPONSIVE DESIGN */
 @media (max-width: 768px) {
-
     .college-header {
         padding: 12px;
     }
@@ -412,22 +478,13 @@ body {
         font-size: 18px;
     }
 
-    .navbar {
+    .site-layout .navbar {
         gap: 12px;
     }
 
     .gallery-images,
     .faculty {
         grid-template-columns: 1fr 1fr;
-    }
-
-    .dashboard-container {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-        min-height: auto;
     }
 
     .dashboard-main {
@@ -460,7 +517,6 @@ body {
 }
 
 @media (max-width: 480px) {
-
     .gallery-images,
     .faculty,
     .dashboard-cards {
@@ -470,5 +526,9 @@ body {
     .dashboard-header {
         flex-wrap: wrap;
         gap: 12px;
+    }
+
+    .site-layout .navbar .student-login {
+        margin-left: 0;
     }
 }
